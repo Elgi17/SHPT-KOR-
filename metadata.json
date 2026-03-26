@@ -1,0 +1,7 @@
+{
+  "name": "SHKOLLA PROFESIONALE TEKNIKE",
+  "description": "Një aplikacion modern për Shkollën Profesionale Teknike Korçë, me eksplorim programesh, orare mësimesh dhe asistent AI.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

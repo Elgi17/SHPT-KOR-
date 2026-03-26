@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import WhyProfessional from './components/WhyProfessional';
@@ -25,21 +26,77 @@ const App: React.FC = () => {
     switch (currentView) {
       case 'home':
         return (
-          <div className="animate-in fade-in duration-700">
+          <motion.div 
+            key="home"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          >
             <Hero onNavigate={setCurrentView} />
             <Stats />
-          </div>
+          </motion.div>
         );
       case 'why':
-        return <div className="animate-in slide-in-from-right-10 duration-500"><WhyProfessional /></div>;
+        return (
+          <motion.div 
+            key="why"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.4 }}
+          >
+            <WhyProfessional />
+          </motion.div>
+        );
       case 'about':
-        return <div className="animate-in slide-in-from-right-10 duration-500"><About /></div>;
+        return (
+          <motion.div 
+            key="about"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.4 }}
+          >
+            <About />
+          </motion.div>
+        );
       case 'programs':
-        return <div className="animate-in slide-in-from-right-10 duration-500"><Programs /></div>;
+        return (
+          <motion.div 
+            key="programs"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.4 }}
+          >
+            <Programs />
+          </motion.div>
+        );
       case 'schedule':
-        return <div className="animate-in slide-in-from-right-10 duration-500"><Schedule /></div>;
+        return (
+          <motion.div 
+            key="schedule"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.4 }}
+          >
+            <Schedule />
+          </motion.div>
+        );
       case 'contact':
-        return <div className="animate-in slide-in-from-right-10 duration-500"><Contact /></div>;
+        return (
+          <motion.div 
+            key="contact"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.4 }}
+          >
+            <Contact />
+          </motion.div>
+        );
       default:
         return <Hero onNavigate={setCurrentView} />;
     }
@@ -49,7 +106,9 @@ const App: React.FC = () => {
     <div className="min-h-screen bg-black text-slate-200 selection:bg-red-600/30 selection:text-red-500 overflow-x-hidden">
       <Navbar currentView={currentView} setView={setCurrentView} />
       <main className="pt-20">
-        {renderView()}
+        <AnimatePresence mode="wait">
+          {renderView()}
+        </AnimatePresence>
       </main>
       <Footer setView={setCurrentView} />
       <Chatbot />

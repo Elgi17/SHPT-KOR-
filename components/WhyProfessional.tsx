@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { motion } from 'motion/react';
 
 const WhyProfessional: React.FC = () => {
   const benefits = [
@@ -12,15 +13,33 @@ const WhyProfessional: React.FC = () => {
   return (
     <section id="why" className="py-12 md:py-24 bg-black border-y border-red-900/10">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-10 md:mb-16">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-10 md:mb-16"
+        >
           <h2 className="text-3xl md:text-5xl font-black text-red-600 mb-4 inline-block relative uppercase tracking-tighter">
             PSE TË ZGJIDHNI <span className="text-white">SHPT KORÇË?</span>
-            <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-24 h-1.5 bg-red-600 rounded-full"></span>
+            <motion.span 
+              initial={{ width: 0 }}
+              whileInView={{ width: '100%' }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="absolute -bottom-4 left-0 h-1.5 bg-red-600 rounded-full"
+            ></motion.span>
           </h2>
-        </div>
+        </motion.div>
         
         <div className="flex flex-col lg:flex-row gap-10 md:gap-16 items-center">
-          <div className="lg:w-1/2 relative group w-full">
+          <motion.div 
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="lg:w-1/2 relative group w-full"
+          >
             <div className="absolute -inset-4 bg-red-600/5 rounded-[40px] blur-3xl group-hover:bg-red-600/10 transition-all"></div>
             <div className="relative rounded-[32px] overflow-hidden border border-white/5 shadow-2xl">
               <img 
@@ -34,27 +53,40 @@ const WhyProfessional: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           <div className="lg:w-1/2 space-y-8 md:space-y-10 w-full">
-            <div className="text-center lg:text-left">
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="text-center lg:text-left"
+            >
               <h3 className="text-2xl md:text-3xl font-black text-white mb-4 md:mb-6 uppercase tracking-tight">
                 Avantazhet e <span className="text-red-600">Arsimimit</span> Profesional
               </h3>
               <p className="text-zinc-500 text-base md:text-lg leading-relaxed font-medium">
                 Shkolla Profesionale Teknike Korçë ofron një alternativë praktike dhe efektive ndaj arsimimit tradicional. Zgjidhja e duhur për karrierën tuaj.
               </p>
-            </div>
+            </motion.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
               {benefits.map((b, i) => (
-                <div key={i} className="p-6 md:p-8 bg-zinc-950 border border-zinc-900 rounded-3xl hover:border-red-600/50 transition-all group shadow-xl">
+                <motion.div 
+                  key={i} 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="p-6 md:p-8 bg-zinc-950 border border-zinc-900 rounded-3xl hover:border-red-600/50 transition-all group shadow-xl"
+                >
                   <div className="w-12 h-12 md:w-14 md:h-14 bg-zinc-900 text-zinc-600 rounded-xl md:rounded-2xl flex items-center justify-center text-xl md:text-2xl mb-4 md:mb-6 group-hover:bg-red-600 group-hover:text-white transition-all shadow-lg shadow-black">
                     <i className={`fas ${b.icon}`}></i>
                   </div>
                   <h4 className="text-white font-black mb-2 group-hover:text-red-600 transition-colors uppercase tracking-tight text-sm md:text-base">{b.title}</h4>
                   <p className="text-zinc-600 text-[9px] md:text-[10px] font-bold uppercase tracking-widest leading-relaxed">{b.desc}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
